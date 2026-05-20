@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش دستور Git Reset</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --danger-color: #c0392b;
+            --warning-color: #d35400;
+            --success-color: #27ae60;
+            --bg-color: #f4f6f7;
+            --text-color: #2c3e50;
+            --code-bg: #2d3748;
+            --code-text: #f6ad55;
+            --border-color: #cbd5e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--danger-color);
+            padding-bottom: 10px;
+            font-size: 26px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-top: 30px;
+            border-right: 4px solid var(--danger-color);
+            padding-right: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        ul {
+            padding-right: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .mode-box {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+            border-right: 5px solid;
+        }
+
+        .soft { background-color: #ebf8ff; border-color: #3182ce; }
+        .mixed { background-color: #feebc8; border-color: var(--warning-color); }
+        .hard { background-color: #fed7d7; border-color: var(--danger-color); }
+
+        .warning-text {
+            font-weight: bold;
+            color: var(--danger-color);
+        }
+
+        /* استایل بخش کدهای گیت */
+        pre {
+            background-color: var(--code-bg);
+            color: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #b83280;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--code-text);
+            display: block;
+        }
+
+        .example-box {
+            background-color: #f7fafc;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>دستور Git Reset چیست؟</h1>
+    <p>دستور <code>git reset</code> ابزاری قدرتمند برای <strong>پاک کردن یا عقب بردن کات‌ها (Commits)</strong> است. این دستور اشاره‌گر کارهای شما (HEAD) را به یک کات خاص در گذشته منتقل می‌کند و به شما اجازه می‌دهد تاریخچه پروژه را کاملاً تغییر دهید.</p>
+
+    <p class="warning-text">⚠️ هشدار مهم: از این دستور نباید روی کات‌هایی که قبلاً در سرورهای عمومی (مانند GitHub) آپلود شده‌اند استفاده کرد، زیرا تاریخچه دیگر اعضای تیم را خراب می‌کند.</p>
+
+    <h2>سه حالت اصلی Git Reset</h2>
+    <p>این دستور سه پرچم (Flag) اصلی دارد که رفتار آن را مشخص می‌کند:</p>
+
+    <div class="mode-box soft">
+        <strong>۱. حالت <code>--soft</code></strong>
+        <p>فقط کات‌های قبلی را حذف می‌کند. تمام فایل‌ها و تغییرات شما در حالت <strong>Staging Area</strong> (آماده برای کات مجدد) باقی می‌مانند. هیچ کدی حذف نمی‌شود.</p>
+    </div>
+
+    <div class="mode-box mixed">
+        <strong>۲. حالت <code>--mixed</code> (حالت پیش‌فرض)</strong>
+        <p>کات‌ها را حذف می‌کند و فایل‌ها را از محیط Staging خارج می‌سازد. تغییرات هنوز در فایل‌های شما وجود دارند اما باید دوباره آن‌ها را <code>git add</code> کنید.</p>
+    </div>
+
+    <div class="mode-box hard">
+        <strong>۳. حالت <code>--hard</code> <span class="warning-text">(خطرناک!)</span></strong>
+        <p>همه چیز را پاک می‌کند! کات‌ها حذف می‌شوند، فایل‌ها از محیط Staging خارج می‌شوند و تمام تغییراتی که در کدهای خود آورده‌اید نیز برای همیشه نابود می‌گردند.</p>
+    </div>
+
+    <h2>طریقه استفاده (Syntax)</h2>
+    <pre><code>git reset [--soft | --mixed | --hard] [commit_id]</code></pre>
+
+    <h2>مثال عملی گام به گام</h2>
+    <div class="example-box">
+        <p><strong>سناریو:</strong> فرض کنید شما ۳ کات آخر را اشتباه انجام داده‌اید و می‌خواهید کدهای خود را کاملاً به حالت کات چهارم بازگردانید و تغییرات اخیر را حذف کنید.</p>
+        
+        <p>۱. ابتدا لست کات‌ها را با این دستور مشاهده می‌کنیم:</p>
+        <pre><code>git log --oneline</code></pre>
+        
+        <p>خروجی گیت:</p>
+        <pre><code>c3d4e5f (HEAD -> main) کات سوم: آپدیت فونت‌ها
+b2c3d4e کات دوم: ایجاد استایل جدید
+a1b2c3d کات اول: ساختن هیدر سایت
+9j8k7l6 کات اصلی: ساختار اولیه پروژه</code></pre>
+
+        <p>۲. هدف ما بازگشت به کات اصلی یعنی <code>9j8k7l6</code> است. اگر بخواهیم تغییرات آن سه کات دیگر هم کاملاً پاک شوند، از حالت <strong>Hard</strong> استفاده می‌کنیم:</p>
+        <pre><code>git reset --hard 9j8k7l6</code></pre>
+
+        <p>۳. پس از اجرای این دستور، گیت ۳ کات قبلی را حذف کرده و پروژه شما دقیقاً به همان حالتی برمی‌گردد که در کات اولیه (ساختار اولیه پروژه) قرار داشت.</p>
+    </div>
+
+    <h2>تفاوت خلاصه با Git Revert</h2>
+    <ul>
+        <li>دستور <strong>Git Reset</strong> تاریخچه را به عقب می‌کشد و کات‌ها را حذف می‌کند (برای پروژه‌های شخصی و کدهای محلی).</li>
+        <li>دستور <strong>Git Revert</strong> تاریخچه را حفظ کرده و یک کات جدید برای خنثی‌سازی می‌سازد (برای کدهای مشترک و تیمی).</li>
+    </ul>
+</div>
+
+</body>
+</html>
